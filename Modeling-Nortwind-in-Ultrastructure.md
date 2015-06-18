@@ -12,6 +12,15 @@ Ultrastructure theory defines a set of core Existential ruleforms.  These existe
 Central to Northwind are entities that Ultrastructure models with Agency.  As mentioned, Agency is the existential ruleform that defines active entities that can perform services.  We simply look at all the nouns used when describing the Northwind scenario, and discover the nouns that describe something that performs a service.  In Northwind, these are Customer, Shipper, Supplier, Employee...  etc.
 
 ## Aspect Oriented Modeling
-Modeling entities with graphs feels an awful lot like Object Oriented modeling.  We create "classes" of "things" and group instances according to these classifications.  Aspect oriented modeling is a similar concept, in that we can create "classes" of "things" that represent *aspects* of the "thing".
+Modeling entities with graphs feels an awful lot like Object Oriented modeling.  We create "classes" of "things" and group instances according to these classifications.  Aspect oriented modeling is a similar concept, in that we can create "classes" of "things" that represent *aspects* of the "thing".  An aspect is a *view* of something from one of (potentially) many perspectives.  For example, the concept of a manager is common in the business world (duh).  In Ultrastructure, we represent both the Employee and Manager traits of something as aspects that can be applied and removed.  Aspects coexist with each other, and an Agency appears different when viewed through different aspects.
 
-In OO modeling, an object can have relationships to other object in the form of instance variables.  In graph oriented models, these are represented by relationships
+## The Facet Model
+Ultrastructure realizes Aspects in the form of facets.  The core of a facet is simply a directed classification of one entity wrt another entity: A - "is a" -> B.  We can use the Workspace DSL to define facets:
+
+`kernel::IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
+            constraints {
+                one EmployeeOf: kernel::IsA.Company 
+                one ReportsTo: kernel::IsA.Manager
+                n HasTerritory: kernel::IsA.Territory
+                n Sold: kernel::IsA.Order
+            }`
