@@ -72,6 +72,35 @@ For example, the Employee facet would generate an Java interface of the form:
     }
 Phantasm is a framework that uses annotated Java interfaces to provide wrappers around database row objects.  The phantasm framework provides these implementations, freeing the Java developer from implementing the constraints declared by the facet definition.
 
+## Northwind Agencies
+In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.  The Ultrastructure mashup defines some additional facets such as Manager.  The ability to classify customers as internal or external customers, as well as by their sales tax status allows us to provide a more comprehensive process model.  When we start modeling business processes in Ultrastructure these will become handy when pricing the orders and running the business.
+
+    kernel::IsA.Customer
+            constraints {
+                one CustomerType method: relationship : kernel::IsA.AbstractCustomerType
+                one SalesTaxStatus method: relationship : kernel::IsA.AgencyTaxStatus
+            }
+        kernel::IsA.Company
+            constraints {
+                one Contact method: relationship : kernel::IsA.Employee
+                one SalesTaxStatus method: relationship : kernel::IsA.AgencyTaxStatus
+                n HasEmployee: kernel::IsA.Employee
+            }
+        kernel::IsA.Supplier
+            constraints {
+                n InRegion: kernel::IsA.Region
+            }
+        kernel::IsA.Shipper
+            constraints { 
+                n InRegion: kernel::IsA.Region
+            }
+        kernel::IsA.Manager
+            constraints { 
+                n HasReport method: relationship : kernel::IsA.Employee 
+            }
+        kernel::IsA.AgencyTaxStatus
+        kernel::IsA.AbstractCustomerType
+
 ## Products and Locations
 Filling out the rest of the Northwind model, we use the Ultrastructure existential ruleforms for Product and Location.  We use Product to model things and Product Networks to model groups of things.  Following our Northwind scenario we have the following Product facets:
 
