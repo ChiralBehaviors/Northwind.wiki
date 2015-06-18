@@ -24,6 +24,40 @@ Ultrastructure realizes Aspects in the form of facets.  The core of a facet is s
                 n HasTerritory: kernel::IsA.Territory
                 n Sold: kernel::IsA.Order
             }
-This facet defines what a Northwind employee is.  The employee has some attributes - LastName FirstName, etc - and a set of constraints that describe what relationships the Employee has with other entities in the Northwind scenario.  In the above, we see that there is a relationship between the Employee and the Company they are employed by.  Employees report to a single manager.  Employees may have multiple territories and sell many orders.
+This facet defines what a Northwind Employee is.  The employee has some attributes - LastName FirstName, etc - and a set of constraints that describe what relationships the Employee has with other entities in the Northwind scenario.  In the above, we see that there is a relationship between the Employee and the Company they are employed by.  Employees report to a single manager.  Employees may have multiple territories and sell many orders.
 
 ## From Facets to Phantasms
+Note that the Employee facet is pure data.  In Ultrastructure, this is represented by various ruleforms, but from the modeler's perspective, it's all just data.  The workspace DSL gives us a convenient, concise domain specific language for defining Ultrastructure facets.  Ultrastructure provides a simple translation of facets into the Java language, making it easy to manipulate and make use of the domain objects from Java code.  This integration into the Java language takes the form of the Phantasm framework.  Phantasm supports both manual coding of facets as well as generation of Phantasms from existing facets (either from workspace DSL or data).
+
+For example, the Employee facet would generate an Java interface of the form: 
+
+    public interface Employee extends ScopedPhantasm<Agency> {
+        String getLastName();
+        String getFirstName();
+        String getTitle();
+        String getTitleOfCourtesy();
+        Timestamp getBirthdate();
+        Timestamp getHireDate();
+        void setLastName(String lastName);
+        void setFirstName(String firstName);
+        void setTitle(String title);
+        void setTitleOfCourtesy(String TitleOfCourtesy);
+        void setBirthdate(Timestamp birthdate);
+        void setHireDate(Timestamp hireDate);
+        Company getCompany();
+        Manager getManager();
+        Territory getTerritorys();
+        Order getOrders();
+        void setCompany(Company company);
+        void setManager(Manager manager);
+        void setTerritorys(Territory territories);
+        void addTerritory(Territory territory);
+        void removeTerritory(Territory territory);
+        void addTerritorys(List<Territory> territories);
+        void removeTerritorys(List<Territory> territories);
+        void setOrders(Order orders);
+        void addOrder(Order order);
+        void removeOrder(Order order);
+        void addOrders(List<Order> orders);
+        void removeOrders(List<Order> orders);
+    }
