@@ -71,3 +71,30 @@ For example, the Employee facet would generate an Java interface of the form:
         void removeOrders(List<Order> orders);
     }
 Phantasm is a framework that uses annotated Java interfaces to provide wrappers around database row objects.  The phantasm framework provides these implementations, freeing the Java developer from implementing the constraints declared by the facet definition.
+
+## Products and Locations
+Filling out the rest of the Northwind model, we use the Ultrastructure existential ruleforms for Product and Location.  We use Product to model things and Product Networks to model groups of things.  Following our Northwind scenario we have the following Product facets:
+
+
+        kernel::IsA.PricedProduct { UnitPrice }
+            constraints {
+                n IsCategorizedAs: kernel::IsA.Category
+                one SalesTaxStatus method: relationship : kernel::IsA.ProductTaxStatus
+            }
+        kernel::IsA.ItemDetail { UnitPrice Quantity DiscountPercentage TaxRate }
+            constraints {
+                one OrderedProductOf: kernel::IsA.PricedProduct
+                one ItemDetailOf: kernel::IsA.Order
+            }
+        kernel::IsA.Order { RequiredDate OrderDate ShipDate }
+            constraints {
+                n HasItemDetail: kernel::IsA.ItemDetail
+                one SoldBy: kernel::IsA.Employee
+            }
+        kernel::IsA.Category { Picture }
+        kernel::IsA.ProductTaxStatus
+        kernel::IsA.StockedProduct
+            constraints {
+                one StockedAt: kernel::IsA.StockLocation
+                { Quantity }
+            }
