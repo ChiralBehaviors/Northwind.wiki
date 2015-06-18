@@ -12,3 +12,6 @@ Ultrastructure theory defines a set of core Existential ruleforms.  These existe
 Central to Northwind are entities that Ultrastructure models with Agency.  As mentioned, Agency is the existential ruleform that defines active entities that can perform services.  We simply look at all the nouns used when describing the Northwind scenario, and discover the nouns that describe something that performs a service.  In Northwind, these are Customer, Shipper, Supplier, Employee...  etc.
 
 ## Aspect Oriented Modeling
+Modeling entities with graphs feels an awful lot like Object Oriented modeling.  We create "classes" of "things" and group instances according to these classifications.  Aspect oriented modeling is a similar concept, in that we can create "classes" of "things" that represent *aspects* of the "thing".
+
+In OO modeling, an object can have relationships to other object in the form of instance variables.  In graph oriented models, these are represented by relationships
