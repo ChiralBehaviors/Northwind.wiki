@@ -98,3 +98,7 @@ Filling out the rest of the Northwind model, we use the Ultrastructure existenti
                 one StockedAt: kernel::IsA.StockLocation
                 { Quantity }
             }
+Here we define the facet that describes the products that Northwind sells, that is the Priced Product.  It defines one attribute, the Price.  The priced product can be classified by Categories as well as by sales tax status (Exempt or Non Exempt).  An Item Detail has the actual unit price, quantity, discount percentage and tax rate on the ordered product.  Item Details are children of an Order.  The Order is a grouping of item details and keeps track of when the customer needs this order, when we shipped it and when the order was created.
+
+## Locations
+Locations are interesting in Ultrastructure because it provides a powerful example of the direct benefits to modeling complex systems that Ultrastructure provides.
