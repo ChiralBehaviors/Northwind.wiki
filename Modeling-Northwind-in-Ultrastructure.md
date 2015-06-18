@@ -73,7 +73,7 @@ For example, the Employee facet would generate an Java interface of the form:
 Phantasm is a framework that uses annotated Java interfaces to provide wrappers around database row objects.  The phantasm framework provides these implementations, freeing the Java developer from implementing the constraints declared by the facet definition.
 
 ## Northwind Agencies
-In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.  The Ultrastructure mashup defines some additional facets such as Manager.  The ability to classify customers as internal or external customers, as well as by their sales tax status allows us to provide a more comprehensive process model.  When we start modeling business processes in Ultrastructure these will become handy when pricing the orders and running the business.
+In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.  The Ultrastructure mashup defines some additional facets such as Manager.  The ability to classify customers as internal or external customers, as well as by their sales tax status allows us to provide a more comprehensive process model for Northwind.  When we start modeling business processes in Ultrastructure these will become essential when pricing the orders and running the business.
 
     kernel::IsA.Customer
             constraints {
