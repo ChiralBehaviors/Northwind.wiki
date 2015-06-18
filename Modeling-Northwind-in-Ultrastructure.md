@@ -132,4 +132,4 @@ Here we define the facet that describes the products that Northwind sells, that 
 We extend the normal Northwind scenario with the notion of a Stocked Product.  This facet of a Product defines a relationship between a product and it's stock location.  Note how we can store the Quantity that is stocked at the location on the network edge *itself*.  Inventory procedures that record shipping simply manipulate the quantity attribute value on the relationship of the product to a location where the product is stocked.
 
 ## Locations
-Locations are interesting in Ultrastructure because it provides a powerful example of the direct benefits to modeling complex systems that Ultrastructure provides.
+Locations are interesting in Ultrastructure because it provides an example of the direct benefits to modeling complex systems that Ultrastructure provides.  
