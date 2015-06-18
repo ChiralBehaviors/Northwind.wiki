@@ -33,28 +33,37 @@ For example, the Employee facet would generate an Java interface of the form:
 
     public interface Employee extends ScopedPhantasm<Agency> {
         String getLastName();
-        String getFirstName();
-        String getTitle();
-        String getTitleOfCourtesy();
-        Timestamp getBirthdate();
-        Timestamp getHireDate();
         void setLastName(String lastName);
+
+        String getFirstName();
         void setFirstName(String firstName);
+
+        String getTitle();
         void setTitle(String title);
+
+        String getTitleOfCourtesy();
         void setTitleOfCourtesy(String TitleOfCourtesy);
+
+        Timestamp getBirthdate();
         void setBirthdate(Timestamp birthdate);
+
+        Timestamp getHireDate();
         void setHireDate(Timestamp hireDate);
+
         Company getCompany();
-        Manager getManager();
-        Territory getTerritorys();
-        Order getOrders();
         void setCompany(Company company);
+
+        Manager getManager();
         void setManager(Manager manager);
-        void setTerritorys(Territory territories);
+
         void addTerritory(Territory territory);
+        Territory getTerritories();
+        void setTerritories(Territory territories);
+        void addTerritories(List<Territory> territories);
         void removeTerritory(Territory territory);
-        void addTerritorys(List<Territory> territories);
-        void removeTerritorys(List<Territory> territories);
+        void removeTerritories(List<Territory> territories);
+
+        Order getOrders();
         void setOrders(Order orders);
         void addOrder(Order order);
         void removeOrder(Order order);
