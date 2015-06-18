@@ -132,4 +132,14 @@ Here we define the facet that describes the products that Northwind sells, that 
 We extend the normal Northwind scenario with the notion of a Stocked Product.  This facet of a Product defines a relationship between a product and it's stock location.  Note how we can store the Quantity that is stocked at the location on the network edge *itself*.  Inventory procedures that record shipping simply manipulate the quantity attribute value on the relationship of the product to a location where the product is stocked.
 
 ## Locations
-Locations are interesting in Ultrastructure because it provides an example of the direct benefits to modeling complex systems that Ultrastructure provides.  
+Locations are interesting in Ultrastructure because it provides an example of the direct benefits to modeling complex systems that Ultrastructure provides.  When modeling physical addresses, the Northwind relational model places the address coordinates with the entity.  In Ultrastructure addresses - locations - are existential ruleforms in their own right.  What this means is that we represent the network of locations and leverage this to provide uniform modeling of (potentially) complicated geographic, political and economic classifications.  The location facets we use for the Northwind scenario are:
+ 
+        kernel::IsA.Region
+        kernel::IsA.Area
+        kernel::IsA.StateOrProvince
+        kernel::IsA.City
+        kernel::IsA.Country
+        kernel::IsA.Street
+        kernel::IsA.StreetAddress
+        kernel::IsA.Territory
+        kernel::IsA.StockLocation
