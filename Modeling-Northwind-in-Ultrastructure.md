@@ -26,3 +26,4 @@ Ultrastructure realizes Aspects in the form of facets.  The core of a facet is s
             }
 This facet defines what a Northwind employee is.  The employee has some attributes - LastName FirstName, etc - and a set of constraints that describe what relationships the Employee has with other entities in the Northwind scenario.  In the above, we see that there is a relationship between the Employee and the Company they are employed by.  Employees report to a single manager.  Employees may have multiple territories and sell many orders.
 
+## From Facets to Phantasms
