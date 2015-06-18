@@ -70,3 +70,4 @@ For example, the Employee facet would generate an Java interface of the form:
         void addOrders(List<Order> orders);
         void removeOrders(List<Order> orders);
     }
+Phantasm is a framework that uses annotated Java interfaces to provide wrappers around database row objects.  The phantasm framework provides these implementations, freeing the Java developer from implementing the constraints declared by the facet definition.
