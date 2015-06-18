@@ -1,4 +1,5 @@
 Welcome to the Northwind wiki
 ---
+[Modeling Northwind in Ultrastructure](https://github.com/ChiralBehaviors/Northwind/wiki/Modeling-Nortwind-in-Ultrastructure)
 
 [Order Fulfillment Workflow](https://github.com/ChiralBehaviors/Northwind/wiki/Order-Fulfillment-Workflow)
