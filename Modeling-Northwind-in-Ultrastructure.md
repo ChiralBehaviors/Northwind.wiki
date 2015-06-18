@@ -17,12 +17,10 @@ Modeling entities with graphs feels an awful lot like Object Oriented modeling. 
 ## The Facet Model
 Ultrastructure realizes Aspects in the form of facets.  The core of a facet is simply a directed classification of one entity wrt another entity: A - "is a" -> B.  We can use the Workspace DSL to define facets:
 
-`
-kernel::IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
+    kernel::IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
             constraints {
                 one EmployeeOf: kernel::IsA.Company 
                 one ReportsTo: kernel::IsA.Manager
                 n HasTerritory: kernel::IsA.Territory
                 n Sold: kernel::IsA.Order
             }
-`
