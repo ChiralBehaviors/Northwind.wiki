@@ -15,7 +15,7 @@ Central to Northwind are entities that Ultrastructure models with Agency.  As me
 Modeling entities with graphs feels an awful lot like Object Oriented modeling.  We create "classes" of "things" and group instances according to these classifications.  Aspect oriented modeling is a similar concept, in that we can create "classes" of "things" that represent *aspects* of the "thing".  An aspect is a *view* of something from one of (potentially) many perspectives.  For example, the concept of a manager is common in the business world (duh).  In Ultrastructure, we represent both the Employee and Manager traits of something as aspects that can be applied and removed.  Aspects coexist with each other, and an Agency appears different when viewed through different aspects.
 
 ## The Facet Model
-Ultrastructure realizes Aspects in the form of facets.  The core of a facet is simply a directed classification of one entity wrt another entity: A - "is a" -> B.  We can use the Workspace DSL to define facets:
+Ultrastructure realizes Aspects in the form of facets.  The core of a facet is simply a directed classification of one entity wrt another entity: A - "is a" -> B.  We can use the [Workspace DSL](https://github.com/ChiralBehaviors/Ultrastructure/wiki/Workspace-DSL) to define facets:
 
         kernel::IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
             constraints {
