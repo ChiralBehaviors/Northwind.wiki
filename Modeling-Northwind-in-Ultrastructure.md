@@ -27,7 +27,7 @@ Ultrastructure realizes Aspects in the form of facets.  The core of a facet is s
 This facet defines what a Northwind Employee is.  The employee has some attributes - LastName FirstName, etc - and a set of constraints that describe what relationships the Employee has with other entities in the Northwind scenario.  In the above, we see that there is a relationship between the Employee and the Company they are employed by.  Employees report to a single manager.  Employees may have multiple territories and sell many orders.
 
 ## From Facets to Phantasms
-Note that the Employee facet is pure data.  In Ultrastructure, this is represented by various ruleforms, but from the modeler's perspective, it's all just data.  The workspace DSL gives us a convenient, concise domain specific language for defining Ultrastructure facets.  Ultrastructure provides a simple translation of facets into the Java language, making it easy to manipulate and make use of the domain objects from Java code.  This integration into the Java language takes the form of the Phantasm framework.  Phantasm supports both manual coding of facets as well as generation of Phantasms from existing facets (either from workspace DSL or data).
+Note that the Employee facet is pure data.  In Ultrastructure, this is represented by various ruleforms, but from the modeler's perspective, it's all just data.  The [workspace DSL](https://github.com/ChiralBehaviors/Ultrastructure/wiki/Workspace-DSL) gives us a convenient, concise domain specific language for defining Ultrastructure facets.  Ultrastructure provides a simple translation of facets into the Java language, making it easy to manipulate and make use of the domain objects from Java code.  This integration into the Java language takes the form of the Phantasm framework.  Phantasm supports both manual coding of facets as well as generation of Phantasms from existing facets (either from workspace DSL or data).
 
 For example, the Employee facet would generate an Java interface of the form: 
 
@@ -77,13 +77,13 @@ In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.
 
         kernel::IsA.Customer
             constraints {
-                one CustomerType method: relationship : kernel::IsA.AbstractCustomerType
-                one SalesTaxStatus method: relationship : kernel::IsA.AgencyTaxStatus
+                one CustomerType: kernel::IsA.AbstractCustomerType
+                one SalesTaxStatus: kernel::IsA.AgencyTaxStatus
             }
         kernel::IsA.Company
             constraints {
-                one Contact method: relationship : kernel::IsA.Employee
-                one SalesTaxStatus method: relationship : kernel::IsA.AgencyTaxStatus
+                one Contact: kernel::IsA.Employee
+                one SalesTaxStatus: kernel::IsA.AgencyTaxStatus
                 n HasEmployee: kernel::IsA.Employee
             }
         kernel::IsA.Supplier
@@ -96,7 +96,7 @@ In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.
             }
         kernel::IsA.Manager
             constraints { 
-                n HasReport method: relationship : kernel::IsA.Employee 
+                n HasReport: kernel::IsA.Employee 
             }
         kernel::IsA.AgencyTaxStatus
         kernel::IsA.AbstractCustomerType
@@ -108,7 +108,7 @@ Filling out the rest of the Northwind model, we use the Ultrastructure existenti
         kernel::IsA.PricedProduct { UnitPrice }
             constraints {
                 n IsCategorizedAs: kernel::IsA.Category
-                one SalesTaxStatus method: relationship : kernel::IsA.ProductTaxStatus
+                one SalesTaxStatus: kernel::IsA.ProductTaxStatus
             }
         kernel::IsA.ItemDetail { UnitPrice Quantity DiscountPercentage TaxRate }
             constraints {
@@ -124,8 +124,7 @@ Filling out the rest of the Northwind model, we use the Ultrastructure existenti
         kernel::IsA.ProductTaxStatus
         kernel::IsA.StockedProduct
             constraints {
-                one StockedAt: kernel::IsA.StockLocation
-                { Quantity }
+                one StockedAt: kernel::IsA.StockLocation { Quantity }
             }
 Here we define the facet that describes the products that Northwind sells, that is the Priced Product.  It defines one attribute, the Price.  The priced product can be classified by Categories as well as by sales tax status (Exempt or Non Exempt).  An Item Detail has the actual unit price, quantity, discount percentage and tax rate on the ordered product.  Item Details are children of an Order.  The Order is a grouping of item details and keeps track of when the customer needs this order, when we shipped it and when the order was created.
 
