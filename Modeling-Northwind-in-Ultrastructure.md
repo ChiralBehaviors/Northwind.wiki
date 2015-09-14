@@ -1,7 +1,7 @@
 The Northwind demo is fairly infamous and represents a fictional company, Northwind.  They have customers, shippers, suppliers, employees, products and all the things that make for a good demonstration of a relational model and Microsoft SQL Server.  The Ultrastructure version of the Northwind demo starts off with the same analytical model that the entity-relationship model uses and translates this into Ultrastructure models of the same concept.
 
 ## Graph Modeling
-Modeling domains with graphs has a long tradition.  Ultrastructure allows one to make arbitrary, directed graphs like all graph databases.  One large problem when using graph databases to model your domain is simply where to start.  It turns out to be surprisingly difficult to actually model using pure graphs, simply because you can literally model anything.  The problem we often face in these domains is not that we want to be able to do *anything*, rather we want to solve a *particular* problem; namely the modeling of the domain in question.
+Modeling domains with graphs has a long tradition.  Ultrastructure allows one to make arbitrary, directed graphs like all graph databases.  One large problem when using graph databases to model your domain is simply where to start.  It turns out to be surprisingly difficult to actually model using pure graphs, simply because you can literally model anything.  The problem we often face in these domains is not that we want to be able to do *anything*, rather we want to solve a *particular* problem; namely the modeling of the domain in question.  And we want to solve this problem without boiling an ocean of generalities.
 
 So how does one do domain modeling in Ultrastructure?
 
