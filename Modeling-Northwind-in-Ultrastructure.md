@@ -17,12 +17,12 @@ Modeling entities with graphs feels an awful lot like Object Oriented modeling. 
 ## The Facet Model
 Ultrastructure realizes Aspects in the form of facets.  The core of a facet is simply a directed classification of one entity wrt another entity: A - "is a" -> B.  We can use the [Workspace DSL](https://github.com/ChiralBehaviors/Ultrastructure/wiki/Workspace-DSL) to define facets:
 
-        kernel::IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
+        IsA.Employee { LastName FirstName Title TitleOfCourtesy BirthDate HireDate }
             constraints {
-                one EmployeeOf: kernel::IsA.Company 
-                one ReportsTo: kernel::IsA.Manager
-                n HasTerritory: kernel::IsA.Territory
-                n Sold: kernel::IsA.Order
+                one EmployeeOf: IsA.Company 
+                one ReportsTo: IsA.Manager
+                n HasTerritory: IsA.Territory
+                n Sold: IsA.Order
             }
 This facet defines what a Northwind Employee is in much the same way that an Employee table defines what a Northwind employee is in a relational table.  The facet is much like a Class in Object Oriented modeling - it provides the metadata about what we're modeling.
 
@@ -77,54 +77,54 @@ Phantasm is a framework that uses annotated Java interfaces to provide wrappers 
 ## Northwind Agencies
 In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.  The Ultrastructure mashup defines some additional facets such as Manager.  The ability to classify customers as internal or external customers, as well as by their sales tax status allows us to provide a more comprehensive process model for Northwind.  When we start [modeling the Northwind business processes in Ultrastructure](https://github.com/ChiralBehaviors/Northwind/wiki/Order-Fulfillment-Workflow) these will become essential when pricing the orders and running the business.
 
-        kernel::IsA.Customer
+        IsA.Customer
             constraints {
-                one CustomerType: kernel::IsA.AbstractCustomerType
-                one SalesTaxStatus: kernel::IsA.AgencyTaxStatus
+                one CustomerType: IsA.AbstractCustomerType
+                one SalesTaxStatus: IsA.AgencyTaxStatus
             }
         kernel::IsA.Company
             constraints {
-                one Contact: kernel::IsA.Employee
-                one SalesTaxStatus: kernel::IsA.AgencyTaxStatus
-                n HasEmployee: kernel::IsA.Employee
+                one Contact: IsA.Employee
+                one SalesTaxStatus: IsA.AgencyTaxStatus
+                n HasEmployee: IsA.Employee
             }
-        kernel::IsA.Supplier
+        IsA.Supplier
             constraints {
-                n InRegion: kernel::IsA.Region
+                n InRegion: IsA.Region
             }
-        kernel::IsA.Shipper
+        IsA.Shipper
             constraints { 
-                n InRegion: kernel::IsA.Region
+                n InRegion: IsA.Region
             }
-        kernel::IsA.Manager
+        IsA.Manager
             constraints { 
-                n HasReport: kernel::IsA.Employee 
+                n HasReport: IsA.Employee 
             }
-        kernel::IsA.AgencyTaxStatus
-        kernel::IsA.AbstractCustomerType
+        IsA.AgencyTaxStatus
+        IsA.AbstractCustomerType
 
 ## Products and Locations
 Filling out the rest of the Northwind model, we use the Ultrastructure existential ruleforms for Product and Location.  We use Product to model things and Product Networks to model groups of things.  Following our Northwind scenario we have the following Product facets:
 
 
-        kernel::IsA.PricedProduct { UnitPrice }
+        IsA.PricedProduct { UnitPrice }
             constraints {
-                n IsCategorizedAs: kernel::IsA.Category
-                one SalesTaxStatus: kernel::IsA.ProductTaxStatus
+                n IsCategorizedAs: IsA.Category
+                one SalesTaxStatus: IsA.ProductTaxStatus
             }
-        kernel::IsA.ItemDetail { UnitPrice Quantity DiscountPercentage TaxRate }
+        IsA.ItemDetail { UnitPrice Quantity DiscountPercentage TaxRate }
             constraints {
-                one OrderedProductOf: kernel::IsA.PricedProduct
-                one ItemDetailOf: kernel::IsA.Order
+                one OrderedProductOf: IsA.PricedProduct
+                one ItemDetailOf: IsA.Order
             }
-        kernel::IsA.Order { RequiredDate OrderDate ShipDate }
+        IsA.Order { RequiredDate OrderDate ShipDate }
             constraints {
-                n HasItemDetail: kernel::IsA.ItemDetail
-                one SoldBy: kernel::IsA.Employee
+                n HasItemDetail: IsA.ItemDetail
+                one SoldBy: IsA.Employee
             }
-        kernel::IsA.Category { Picture }
-        kernel::IsA.ProductTaxStatus
-        kernel::IsA.StockedProduct
+        IsA.Category { Picture }
+        IsA.ProductTaxStatus
+        IsA.StockedProduct
             constraints {
                 one StockedAt: kernel::IsA.StockLocation { Quantity }
             }
@@ -135,12 +135,12 @@ We extend the normal Northwind scenario with the notion of a Stocked Product.  T
 ## Locations
 Locations are interesting in Ultrastructure because it provides an example of the direct benefits to modeling complex systems that Ultrastructure provides.  When modeling physical addresses, the Northwind relational model places the address coordinates with the entity.  In Ultrastructure addresses - locations - are existential ruleforms in their own right.  What this means is that we represent the network of locations and leverage this to provide uniform modeling of (potentially) complicated geographic, political and economic classifications.  The location facets we use for the Northwind scenario are:
  
-        kernel::IsA.Region
-        kernel::IsA.Area
-        kernel::IsA.StateOrProvince
-        kernel::IsA.City
-        kernel::IsA.Country
-        kernel::IsA.Street
-        kernel::IsA.StreetAddress
-        kernel::IsA.Territory
-        kernel::IsA.StockLocation
+        IsA.Region
+        IsA.Area
+        IsA.Country
+        IsA.StateOrProvince
+        IsA.City
+        IsA.Street
+        IsA.StreetAddress
+        IsA.Territory
+        IsA.StockLocation
