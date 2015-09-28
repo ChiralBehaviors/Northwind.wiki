@@ -82,7 +82,7 @@ In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.
                 one CustomerType: IsA.AbstractCustomerType
                 one SalesTaxStatus: IsA.AgencyTaxStatus
             }
-        kernel::IsA.Company
+        IsA.Company
             constraints {
                 one Contact: IsA.Employee
                 one SalesTaxStatus: IsA.AgencyTaxStatus
