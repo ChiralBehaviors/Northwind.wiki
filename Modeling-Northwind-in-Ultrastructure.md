@@ -72,7 +72,7 @@ For example, the Employee facet would generate an Java interface of the form:
         void addOrders(List<Order> orders);
         void removeOrders(List<Order> orders);
     }
-Phantasm is a framework that uses annotated Java interfaces to provide wrappers around database row objects.  The phantasm framework provides these implementations, freeing the Java developer from implementing the constraints declared by the facet definition.
+[Phantasm](https://github.com/ChiralBehaviors/Ultrastructure/wiki/Phantasm) is a modeling framework that produces annotated Java interfaces to provide wrappers around the underlying database row objects.  It's far lighter weight than a ORM, and naturally models Ultrastructure in an OO fashion  The phantasm.java framework generates these implementations, freeing the Java developer from implementing the constraints declared by the facet definition and maintaining these as the system evolves.
 
 ## Northwind Agencies
 In addition to the Employee, Northwind defines a Customer, Shipper and Supplier.  The Ultrastructure mashup defines some additional facets such as Manager.  The ability to classify customers as internal or external customers, as well as by their sales tax status allows us to provide a more comprehensive process model for Northwind.  When we start [modeling the Northwind business processes in Ultrastructure](https://github.com/ChiralBehaviors/Northwind/wiki/Order-Fulfillment-Workflow) these will become essential when pricing the orders and running the business.
@@ -126,7 +126,7 @@ Filling out the rest of the Northwind model, we use the Ultrastructure existenti
         IsA.ProductTaxStatus
         IsA.StockedProduct
             constraints {
-                one StockedAt: kernel::IsA.StockLocation { Quantity }
+                one StockedAt: IsA.StockLocation { Quantity }
             }
 Here we define the facet that describes the products that Northwind sells, that is the Priced Product.  It defines one attribute, the Price.  The priced product can be classified by Categories as well as by sales tax status (Exempt or Non Exempt).  An Item Detail has the actual unit price, quantity, discount percentage and tax rate on the ordered product.  Item Details are children of an Order.  The Order is a grouping of item details and keeps track of when the customer needs this order, when we shipped it and when the order was created.
 
