@@ -144,3 +144,10 @@ Locations are interesting in Ultrastructure because it provides an example of th
         IsA.StreetAddress
         IsA.Territory
         IsA.StockLocation
+
+These facets are also hierarchically arranged:
+
+Region
+-- Area
+---- Country
+------ StateOrProvince
