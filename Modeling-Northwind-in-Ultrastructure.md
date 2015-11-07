@@ -148,3 +148,5 @@ Locations are interesting in Ultrastructure because it provides an example of th
 These facets are also hierarchically arranged, Region contains Area contains Country contains StateOrProvince, etc.  At the bottom of our physical location hierarchy, we have the StreetAddress.  The StreetAddress represents an addressable location on a physical street.
 
 ## Normalized Addresses
+
+One fallout of organizing locations hierarchically is that we no longer have to refer to the entire hierarchy when we need to refer to the location's address.  In the traditional Northwind ER modeling, you'll notice the same columns, representing a physical address, repeated in many of the tables.  In the Ultrastructure mashup, this is simply a cross domain relationship to the StreetAddress.
