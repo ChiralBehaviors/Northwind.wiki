@@ -149,4 +149,4 @@ These facets are also hierarchically arranged, Region contains Area contains Cou
 
 ## Normalized Addresses
 
-One fallout of organizing locations hierarchically is that we no longer have to refer to the entire hierarchy when we need to refer to the location's address.  In the traditional Northwind ER modeling, you'll notice the same columns, representing a physical address, repeated in many of the tables.  In the Ultrastructure mashup, this is simply a cross domain relationship to the StreetAddress.
+One fallout of organizing locations hierarchically is that we no longer have to refer to the entire hierarchy when we need to refer to the location's address.  In the traditional Northwind ER modeling, you'll notice the same columns, representing a physical address, repeated in many of the tables.  In the Ultrastructure mashup, this is simply a cross domain relationship to the StreetAddress.  This has a number of interesting effects on the data model.
